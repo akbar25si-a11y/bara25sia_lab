@@ -49,17 +49,28 @@ Route::post('question/store', [QuestionController::class, 'store'])
 Route::get('question', [QuestionController::class, 'index'])
 		->name('question.index');
 
-Route::get('/dashboard', [DashboardController::class, 'index'])
-		->name('dashboard.index');
-
-Route::resource('pelanggan', PelangganController::class);
-
-Route::resource('user', UserController::class);
-
+// ---------- Authentication ----------
 Route::get('/login', [AuthController::class, 'index'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('auth.login');
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
-    ->name('auth.logout');
+    ->name('logout');
 
-Route::post('/logout', [AuthController::class,'logout'])->name('logout');
+// ---------- Halaman yang wajib login ----------
+// Catatan: pakai 'auth' ATAU 'checkislogin' (jangan keduanya). Keduanya fungsinya sama.
+Route::middleware(['auth'])->group(function () {
+
+    // Semua user yang login boleh melihat dashboard
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard.index');
+
+    // Hanya Super Admin yang boleh mengelola data user
+    Route::middleware(['checkrole:Super Admin'])->group(function () {
+        Route::resource('user', UserController::class);
+    });
+
+    // Super Admin dan Mitra boleh mengelola data pelanggan
+    Route::middleware(['checkrole:Super Admin,Mitra'])->group(function () {
+        Route::resource('pelanggan', PelangganController::class);
+    });
+});

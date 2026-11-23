@@ -167,7 +167,7 @@
                              </a>
                          </div>
                      @else
-                         <a class="btn btn-primary" href="{{ route('auth.login') }}">Login</a>
+                         <a class="btn btn-primary" href="{{ route('login') }}">Login</a>
                      @endif
                  </li>
              </ul>

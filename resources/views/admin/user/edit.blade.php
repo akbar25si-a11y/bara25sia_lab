@@ -53,6 +53,18 @@
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>
+                                    <div class="mb-3">
+                                        <label for="role" class="form-label">Role</label>
+                                        <select id="role" name="role" class="form-select @error('role') is-invalid @enderror" required>
+                                            <option value="" disabled {{ old('role', $dataUser->role) ? '' : 'selected' }}>-- Pilih Role --</option>
+                                            @foreach ($roles as $role)
+                                                <option value="{{ $role }}" {{ old('role', $dataUser->role) === $role ? 'selected' : '' }}>{{ $role }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('role')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
                                 </div>
                                 <div class="col-lg-6 col-sm-12">
                                     <div class="mb-3">

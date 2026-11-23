@@ -69,6 +69,7 @@
                  </a>
              </li>
              <!-- Tambahkan blok kode ini -->
+             @if (Auth::check() && in_array(Auth::user()->role, ['Super Admin', 'Mitra'], true))
              <li class="nav-item {{ request()->routeIs('pelanggan.*') ? 'active' : '' }}">
                  <a href="{{ route('pelanggan.index') }}" class="nav-link">
                      <span class="sidebar-icon">
@@ -83,6 +84,7 @@
                      <span class="sidebar-text">Pelanggan</span>
                  </a>
              </li>
+             @endif
 
              <li class="nav-item {{ request()->routeIs('user.*') ? 'active' : '' }}">
                  <a href="{{ route('user.index') }}" class="nav-link">
@@ -97,6 +99,7 @@
                      <span class="sidebar-text">User</span>
                  </a>
              </li>
+             
 
              <li role="separator" class="dropdown-divider mt-4 mb-3 border-gray-700"></li>
              <li class="nav-item">

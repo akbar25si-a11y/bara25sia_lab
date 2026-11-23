@@ -10,6 +10,11 @@ use Illuminate\Validation\Rule;
 class UserController extends Controller
 {
     /**
+     * Daftar role yang boleh dipilih (dipakai di validasi & dropdown form).
+     */
+    public const ROLES = ['Super Admin', 'Mitra', 'Pelanggan'];
+
+    /**
      * Tampilkan semua data user.
      */
     public function index()
@@ -23,7 +28,8 @@ class UserController extends Controller
      */
     public function create()
     {
-        return view('admin.user.create');
+        $data['roles'] = self::ROLES;
+        return view('admin.user.create', $data);
     }
 
     /**
@@ -35,13 +41,15 @@ class UserController extends Controller
             'name'     => 'required|string|max:100',
             'email'    => 'required|email|unique:users,email',
             'password' => 'required|min:8|confirmed',
+            'role'     => ['required', Rule::in(self::ROLES)],
         ]);
 
-        $data['name']     = $request->name;
-        $data['email']    = $request->email;
-        $data['password'] = Hash::make($request->password);
-
-        User::create($data);
+        User::create([
+            'name'     => $request->name,
+            'email'    => $request->email,
+            'password' => Hash::make($request->password),
+            'role'     => $request->role,
+        ]);
 
         return redirect()->route('user.index')->with('success', 'Penambahan Data Berhasil!');
     }
@@ -57,6 +65,7 @@ class UserController extends Controller
     public function edit(string $id)
     {
         $data['dataUser'] = User::findOrFail($id);
+        $data['roles']    = self::ROLES;
         return view('admin.user.edit', $data);
     }
 
@@ -72,10 +81,12 @@ class UserController extends Controller
             'name'     => 'required|string|max:100',
             'email'    => ['required', 'email', Rule::unique('users', 'email')->ignore($user->id)],
             'password' => 'nullable|min:8|confirmed',
+            'role'     => ['required', Rule::in(self::ROLES)],
         ]);
 
         $user->name  = $request->name;
         $user->email = $request->email;
+        $user->role  = $request->role;
 
         if ($request->filled('password')) {
             $user->password = Hash::make($request->password);

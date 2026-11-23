@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-
 class DashboardController extends Controller
 {
-    public function index(){
+    public function index()
+    {
+        // Pengecekan login ditangani middleware 'auth' pada route.
         return view('admin.dashboard');
     }
 }
