@@ -20,10 +20,10 @@ Route::get('/mahasiswa', function () {
     return 'Halo Mahasiswa';
 })->name('mahasiswa.show');
 Route::get('/nama/{param1}', function ($param1) {
-    return 'Nama saya: '.$param1;
+    return 'Nama saya: ' . $param1;
 });
 Route::get('/nim/{param1?}', function ($param1 = '') {
-    return 'NIM saya: '.$param1;
+    return 'NIM saya: ' . $param1;
 });
 Route::get('/about', function () {
     return view('halaman-about');
@@ -40,14 +40,14 @@ Route::get('/', function () {
 });
 
 
-route :: get('/mahasiswa/{param1}' , [MahasiswaController:: class, 'show']);
-route::get('/home' , [HomeController::class,'index']);
+route::get('/mahasiswa/{param1}', [MahasiswaController::class, 'show']);
+route::get('/home', [HomeController::class, 'index']);
 
 Route::post('question/store', [QuestionController::class, 'store'])
-		->name('question.store');
+    ->name('question.store');
 
 Route::get('question', [QuestionController::class, 'index'])
-		->name('question.index');
+    ->name('question.index');
 
 // ---------- Authentication ----------
 Route::get('/login', [AuthController::class, 'index'])->name('login');
@@ -74,3 +74,13 @@ Route::middleware(['auth'])->group(function () {
         Route::resource('pelanggan', PelangganController::class);
     });
 });
+
+Route::get(
+    '/auth/redirect-google',
+    [AuthController::class, 'redirectToGoogle']
+)->name('redirect.google');
+
+Route::get(
+    '/google/callback',
+    [AuthController::class, 'handleGoogleCallback']
+)->name('google.callback');
